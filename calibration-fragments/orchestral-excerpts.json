@@ -1,0 +1,91 @@
+{
+  "prepared": "2026-09-14",
+  "numbering": "original score measure numbers",
+  "editorialPolicy": "Violin I only; editorial fingering marks and layout directives removed; composer-specified musical directions retained",
+  "excerpts": [
+    {
+      "id": "mozart-k543-ii",
+      "filename": "mozart-k543-ii-vln1-mm1-27.mxl",
+      "composer": "Wolfgang Amadeus Mozart",
+      "work": "Symphony No. 39 in E-flat major, K. 543 — II",
+      "part": "Violin I",
+      "era": "classical",
+      "measureRange": [
+        1,
+        27
+      ],
+      "measureCount": 27,
+      "pitchedNoteCount": 127,
+      "restCount": 30,
+      "sourceUrl": "https://dme.mozarteum.at/movi/data/543_6244/dmeref_543-002_6248.xml",
+      "sourceRights": "CC BY-NC-SA 4.0 in the DME MEI availability statement; DME website terms also apply",
+      "sourceFixture": "mozart-k543-ii-vln1-full.mxl",
+      "sourceFixtureXmlSha256": "f61b5ac1db92458552c942720a4b13752a9e4343239880a684281b2367271d25",
+      "excerptXmlSha256": "2da2dafa7e5e281fcc1e018b8d5ab5c2bbff7e1726dd7744d4a6decf0e4a2f98",
+      "excerptXmlByteSize": 50699
+    },
+    {
+      "id": "mozart-k543-iv",
+      "filename": "mozart-k543-iv-vln1-pickup-mm1-16.mxl",
+      "composer": "Wolfgang Amadeus Mozart",
+      "work": "Symphony No. 39 in E-flat major, K. 543 — IV",
+      "part": "Violin I",
+      "era": "classical",
+      "measureRange": [
+        0,
+        16
+      ],
+      "measureCount": 17,
+      "pitchedNoteCount": 98,
+      "restCount": 0,
+      "sourceUrl": "https://dme.mozarteum.at/movi/data/543_6244/dmeref_543-004_6252.xml",
+      "sourceRights": "CC BY-NC-SA 4.0 in the DME MEI availability statement; DME website terms also apply",
+      "sourceFixture": "mozart-k543-iv-vln1-full.mxl",
+      "sourceFixtureXmlSha256": "4a70096bc8b6bd83762ec315e491752e35860478aa187288224686d2595a36bb",
+      "excerptXmlSha256": "d29f1e40fb465d2c746d7f9dd30e1b11aa7ca3d0f4ce8b1004748f7a9c4b0a85",
+      "excerptXmlByteSize": 36298
+    },
+    {
+      "id": "brahms-op98-ii",
+      "filename": "brahms-op98-ii-vln1-mm88-103.mxl",
+      "composer": "Johannes Brahms",
+      "work": "Symphony No. 4 in E minor, Op. 98 — II",
+      "part": "Violin I",
+      "era": "romantic",
+      "measureRange": [
+        88,
+        103
+      ],
+      "measureCount": 16,
+      "pitchedNoteCount": 95,
+      "restCount": 5,
+      "sourceUrl": "https://github.com/MarkGotham/Hauptstimme/blob/main/data/Brahms%2C_Johannes/Symphony_No.4%2C_Op.98/2/Brahms_Op.98_2.mxl",
+      "sourceRights": "CC0 1.0",
+      "sourceFixture": "brahms-op98-ii-vln1-full.mxl",
+      "sourceFixtureXmlSha256": "a6876f42ac463ad290cf83c71b54b8e797a5abcf60c6fd00aea0abc678f7db8a",
+      "excerptXmlSha256": "cbb3fb373cc24cb7a3ea1d1c62005ccddd7befc88cee1d1272004ca78e83272b",
+      "excerptXmlByteSize": 47142
+    },
+    {
+      "id": "beethoven-op125-iii",
+      "filename": "beethoven-op125-iii-vln1-mm99-114.mxl",
+      "composer": "Ludwig van Beethoven",
+      "work": "Symphony No. 9 in D minor, Op. 125 — III",
+      "part": "Violin I",
+      "era": "classical",
+      "measureRange": [
+        99,
+        114
+      ],
+      "measureCount": 16,
+      "pitchedNoteCount": 357,
+      "restCount": 8,
+      "sourceUrl": "https://github.com/MarkGotham/Hauptstimme/blob/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/3/Beethoven_Op.125_3.mxl",
+      "sourceRights": "CC0 1.0",
+      "sourceFixture": "beethoven-op125-iii-vln1-full.mxl",
+      "sourceFixtureXmlSha256": "6013d5194c910e36bd87cc00597eb7bba3103e054296a700ae29c17d3c075f18",
+      "excerptXmlSha256": "a29402689aeeeecb7c531c1b07a545c430ea1660225905ef10622de4fbd5fa74",
+      "excerptXmlByteSize": 175811
+    }
+  ]
+}

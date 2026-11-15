@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#4338ca"/>
+  <!-- 5 staff lines -->
+  <g stroke="#a5b4fc" stroke-width="10" stroke-linecap="round">
+    <line x1="72" y1="192" x2="440" y2="192"/>
+    <line x1="72" y1="232" x2="440" y2="232"/>
+    <line x1="72" y1="272" x2="440" y2="272"/>
+    <line x1="72" y1="312" x2="440" y2="312"/>
+    <line x1="72" y1="352" x2="440" y2="352"/>
+  </g>
+  <!-- Note head (sitting on line 4, 312) -->
+  <ellipse cx="288" cy="312" rx="46" ry="33" fill="white" transform="rotate(-12 288 312)"/>
+  <!-- Note stem -->
+  <line x1="329" y1="305" x2="329" y2="152" stroke="white" stroke-width="18" stroke-linecap="round"/>
+  <!-- Finger-number circle on top of stem -->
+  <circle cx="329" cy="130" r="34" fill="white"/>
+  <text x="329" y="143"
+        font-family="system-ui,-apple-system,sans-serif"
+        font-size="40"
+        font-weight="700"
+        fill="#4338ca"
+        text-anchor="middle">1</text>
+</svg>
