@@ -1,2 +1,2 @@
-:HL["/violin-fingering-beta/_next/static/css/cb78df08bfd95d5f.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"bqgj2iUPijxAN4v0vxpwB"}
+:HL["/violin-fingering-beta/_next/static/css/a7ff7542787ca814.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"aJTuSt3n0TFtjVMgBbV36"}
