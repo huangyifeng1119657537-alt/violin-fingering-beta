@@ -1,0 +1,64 @@
+name: Assemble verified Q5 Pages release
+on:
+  push:
+    branches: [deploy/rc1-q5-transfer-v2]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify all original static bytes and prepare release commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "28f359afc115a41acd7f58ecc876dc1f2fe68cad"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import os,json,hashlib,base64,io,zipfile,subprocess,pathlib
+          parent='28f359afc115a41acd7f58ecc876dc1f2fe68cad'
+          m=json.loads(pathlib.Path('zip-manifest.json').read_text())
+          raw=b''.join(base64.b64decode(pathlib.Path(x).read_bytes(),validate=True) for x in m['parts'])
+          assert len(raw)==m['size'] and hashlib.sha256(raw).hexdigest()==m['zip_sha256']=='071fe9c86b632f942ff4d0a47d10858d101ad2d0b310d0fbab6c42931926bc56'
+          files=sorted(m['files'],key=lambda r:r['path'])
+          assert len(files)==146
+          digest=hashlib.sha256(''.join(r['path']+'\t'+r['sha256']+'\n' for r in files).encode()).hexdigest()
+          assert digest==m['aggregate']=='b32495a38752c16c993eadbe26d263c6a1b4bf31cc8b8775e38b69438c42ae44'
+          env=dict(os.environ,GIT_INDEX_FILE=str(pathlib.Path(os.environ['RUNNER_TEMP'])/'q5-release-index'))
+          def git(*args,input=None):
+              return subprocess.check_output(['git',*args],input=input,env=env).decode().strip()
+          git('read-tree','--empty')
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert sorted(z.namelist())==[r['path'] for r in files]
+              for r in files:
+                  p=r['path']
+                  assert not p.startswith('/') and '..' not in pathlib.PurePosixPath(p).parts and not any(s in pathlib.PurePosixPath(p).parts for s in ['.git','.github','research','calibration-fragments','demo'])
+                  b=z.read(p)
+                  assert len(b)==r['size'] and hashlib.sha256(b).hexdigest()==r['sha256']
+                  sha=git('hash-object','-w','--stdin',input=b)
+                  assert sha==r['gitsha']
+                  git('update-index','--add','--cacheinfo','100644',sha,p)
+              build=json.loads(z.read('beta-build.json'))
+              assert build['model']=='rc1-t0-h64-e45-q5-f32-v1' and len(build['modelCheckpointSha256'])==5
+              assert hashlib.sha256(z.read('models/rc1-q5.json')).hexdigest()=='f2fe9339f74fff3efe9e26d2af840efdd3b5594ce1b31f0f1f053bb8511e79f7'
+          for p in ['README.md','.gitattributes']:
+              row=git('ls-tree',parent,'--',p)
+              if row:
+                  mode,kind,sha,_=row.split(maxsplit=3)
+                  assert kind=='blob'
+                  git('update-index','--add','--cacheinfo',mode,sha,p)
+          tree=git('write-tree')
+          commit=git('commit-tree',tree,'-p',parent,'-m','Publish verified RC1 Q5 Beta static artifact 15431878991')
+          actual={r.split('\t',1)[1]:r.split('\t',1)[0].split()[2] for r in git('ls-tree','-r',commit).splitlines()}
+          assert all(actual.get(r['path'])==r['gitsha'] for r in files)
+          assert set(actual)-{r['path'] for r in files} <= {'README.md','.gitattributes'}
+          print('VERIFIED_RELEASE_COMMIT',commit,'FILES',len(files),'AGGREGATE',digest,flush=True)
+          git('push','origin',commit+':refs/heads/deploy/rc1-q5-ready-v2')
+          PY
