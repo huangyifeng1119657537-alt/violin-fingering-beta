@@ -1,10 +1,10 @@
 {
   "version": "0.6.1",
   "channel": "beta",
-  "commit": "bdc6fda7a96232319ceb5c8b9f8f5d43f561fe4d",
+  "commit": "26860530b3e626ac1fb719b09aa9775b0a303b5d",
   "basePath": "/violin-fingering-beta",
-  "builtAt": "2026-11-30T23:03:14.566Z",
-  "model": "rc1-t0-h64-e45-q5-f32-v1",
+  "builtAt": "2026-12-01T00:20:34.419Z",
+  "model": "rc1-t0-h64-e45-q5-constrained-v2",
   "modelCheckpointSha256": [
     "c3456a721c90e017b1e934e41b4759d52b3e0b76782b1aebc9aa121a3a880003",
     "e92f72192bba309fc43f6c9a24a7ab995975a9477c6f1f84795431b7393e61ce",
