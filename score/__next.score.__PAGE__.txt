@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
 2:I[1304,[],"ClientPageRoot"]
-3:I[387,["568","static/chunks/568-ea8b1cd59b97f1b0.js","500","static/chunks/500-c99b8dfd3de17c86.js","304","static/chunks/304-b69fb38610f3fda6.js","533","static/chunks/533-d2493e99a7515dfa.js","307","static/chunks/307-1c3bb8ed00f377fa.js","124","static/chunks/124-8bd970a1b18bb937.js","494","static/chunks/494-a56bb1dd41a33d08.js","909","static/chunks/909-0b1cac003842c12f.js","542","static/chunks/542-ea62ab5492bc96d6.js","793","static/chunks/793-7b44f2a0c4c8dd23.js","294","static/chunks/294-4aa165ff047d5990.js","621","static/chunks/621-b29957a6006e1ac4.js","59","static/chunks/app/score/page-a5296ed94be14518.js"],"default"]
+3:I[387,["568","static/chunks/568-ea8b1cd59b97f1b0.js","500","static/chunks/500-c99b8dfd3de17c86.js","304","static/chunks/304-b69fb38610f3fda6.js","533","static/chunks/533-d2493e99a7515dfa.js","307","static/chunks/307-1c3bb8ed00f377fa.js","124","static/chunks/124-8bd970a1b18bb937.js","494","static/chunks/494-a56bb1dd41a33d08.js","336","static/chunks/336-207256bbcd6ff8b5.js","542","static/chunks/542-ea62ab5492bc96d6.js","461","static/chunks/461-3f162808daf2f743.js","793","static/chunks/793-6affcb5d6d1ece51.js","87","static/chunks/87-98b48f96b0fadab5.js","621","static/chunks/621-d2c11438b092f298.js","59","static/chunks/app/score/page-9b03e2a8247746af.js"],"default"]
 6:I[484,[],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"q3WDNJEuM782MYHbUH6aX"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"MseaeDlg5gHRAUCP1T9vc"}
 4:{}
 5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
 8:null
