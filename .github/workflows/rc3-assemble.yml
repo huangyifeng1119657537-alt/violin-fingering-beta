@@ -1,0 +1,76 @@
+name: Assemble verified RC3 Beta
+on:
+  push:
+    branches: [deploy/rc3-transfer-v1]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify byte exact release and create ready commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "1618286da422faf57c07291c7fec82911e81a8b8"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import os, json, hashlib, base64, subprocess, pathlib
+          parent='1618286da422faf57c07291c7fec82911e81a8b8'
+          m=json.loads(pathlib.Path('manifest.json').read_text())
+          assert m['previousPublicCommit']==parent and m['validationRun']==46647461526
+          assert m['candidateHead']=='9532867ae11c4c4bfe016b19985618eac9c3ec1b'
+          files=sorted(m['files'],key=lambda r:r['path'])
+          assert len(files)==147 and len({r['path'] for r in files})==147
+          digest=hashlib.sha256(''.join(r['path']+'\t'+r['sha256']+'\n' for r in files).encode()).hexdigest()
+          assert digest==m['aggregate']=='4689be353bbe484e1040c7413ec662fdf28c6c9010a439487dfa2e4a71ed23fc'
+          assert sum(len(r.get('parts',[])) for r in files)==116
+          env=dict(os.environ,GIT_INDEX_FILE=str(pathlib.Path(os.environ['RUNNER_TEMP'])/'rc3-release-index'))
+          def gb(*args,input=None):
+              return subprocess.check_output(['git',*args],input=input,env=env)
+          def g(*args,input=None):
+              return gb(*args,input=input).decode().strip()
+          g('read-tree','--empty')
+          for r in files:
+              p=r['path']
+              assert not p.startswith('/') and not any(s in pathlib.PurePosixPath(p).parts for s in ['..','.git','.github','research','calibration-fragments','demo'])
+              if r.get('parts'):
+                  chunks=[]
+                  for q in r['parts']:
+                      assert q['path'].startswith('parts/') and '..' not in pathlib.PurePosixPath(q['path']).parts
+                      v=base64.b64decode(pathlib.Path(q['path']).read_bytes(),validate=True)
+                      assert len(v)==q['size'] and hashlib.sha256(v).hexdigest()==q['sha256'],q['path']
+                      chunks.append(v)
+                  data=b''.join(chunks)
+              else:
+                  data=gb('show',parent+':'+p)
+              assert len(data)==r['size'] and hashlib.sha256(data).hexdigest()==r['sha256'],p
+              sha=g('hash-object','-w','--stdin',input=data)
+              assert sha==r['gitsha'],p
+              g('update-index','--add','--cacheinfo','100644',sha,p)
+              if p=='beta-build.json':
+                  build=json.loads(data)
+                  assert build==m['build'] and build['model']=='rc3-full-e45-q5-typed-v1' and len(build['modelCheckpointSha256'])==5
+              if p=='models/rc1-q5.json':
+                  assert hashlib.sha256(data).hexdigest()==m['parity']['assetSha256']=='2053e33ebdeb3babcdd112517b34be1fa898a635662a5b834116144fa4af51fc'
+          for p in ['README.md','.gitattributes']:
+              row=g('ls-tree',parent,'--',p)
+              if row:
+                  mode,kind,sha,_=row.split(maxsplit=3)
+                  assert kind=='blob'
+                  g('update-index','--add','--cacheinfo',mode,sha,p)
+          tree=g('write-tree')
+          commit=g('commit-tree',tree,'-p',parent,'-m','Publish verified RC3 full E45 Q5 typed Beta artifact 15489305239')
+          actual={r.split('\t',1)[1]:r.split('\t',1)[0].split()[2] for r in g('ls-tree','-r',commit).splitlines()}
+          assert all(actual.get(r['path'])==r['gitsha'] for r in files)
+          assert set(actual)-{r['path'] for r in files} <= {'README.md','.gitattributes'}
+          print('VERIFIED_RELEASE_COMMIT',commit,'FILES',len(files),'AGGREGATE',digest,flush=True)
+          g('push','origin',commit+':refs/heads/deploy/rc3-ready-v1')
+          PY
