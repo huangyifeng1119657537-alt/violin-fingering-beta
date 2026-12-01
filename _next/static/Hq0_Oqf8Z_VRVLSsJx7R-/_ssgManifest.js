@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002Fscore\u002F[id]","\u002Fscore\u002F[id]\u002Fsettings"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
