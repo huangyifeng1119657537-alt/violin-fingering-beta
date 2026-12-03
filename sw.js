@@ -83,18 +83,21 @@ self.addEventListener('fetch', (event) => {
         .then(response => {
           if (response.ok) {
             const clone = response.clone();
-            event.waitUntil(caches.open(PAGE_CACHE).then(cache => cache.put(request, clone)));
+            // The score ID is local application state, not a different HTML shell.
+            const key = url.pathname === `${APP_ROOT}score/` ? `${APP_ROOT}score/` : request;
+            event.waitUntil(caches.open(PAGE_CACHE).then(cache => cache.put(key, clone)));
           }
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(request);
+          const pages = await caches.open(PAGE_CACHE);
+          const cached = await pages.match(request);
           if (cached) return cached;
           if (url.pathname === `${APP_ROOT}score/`) {
-            const shell = await caches.match(`${APP_ROOT}score/`);
+            const shell = await pages.match(`${APP_ROOT}score/`);
             if (shell) return shell;
           }
-          return await caches.match(APP_ROOT) || Response.error();
+          return await pages.match(APP_ROOT) || Response.error();
         })
     );
     return;
