@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-2:I[1304,[],"ClientPageRoot"]
-3:I[4091,["568","static/chunks/568-ea8b1cd59b97f1b0.js","756","static/chunks/756-98a13f2d10827e2b.js","304","static/chunks/304-b69fb38610f3fda6.js","453","static/chunks/453-8448f0b6df50fee9.js","307","static/chunks/307-38993fdd76ce322c.js","124","static/chunks/124-8bd970a1b18bb937.js","494","static/chunks/494-0dba58ca70779c40.js","974","static/chunks/app/page-86e6e090f7128a3e.js"],"default"]
-6:I[484,[],"OutletBoundary"]
+2:I[6210,[],"ClientPageRoot"]
+3:I[5053,["744","static/chunks/744-f97ef8a9de004076.js","856","static/chunks/856-13e812c31d01e220.js","538","static/chunks/538-fc73d000377a35b6.js","827","static/chunks/827-3cfd3bb3d621f66a.js","491","static/chunks/491-4163048c9832d293.js","389","static/chunks/389-15bd68d22af56862.js","288","static/chunks/288-2e76044429336d83.js","974","static/chunks/app/page-5b843003e35346e0.js"],"default"]
+6:I[6702,[],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KAJ9uaFF3IWUeCZkDTF0Y"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"95Bkm0WG76E3dp9LNR54N"}
 4:{}
 5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
 8:null
