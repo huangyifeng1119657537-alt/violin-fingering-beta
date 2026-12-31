@@ -2,15 +2,13 @@
   "version": "0.7.0",
   "channel": "beta",
   "commit": "d010d439bdb8dd36258db18e40107d5cf0708d4a",
+  "core": "a1f902fca23d51e6d627092542e171f64eaa22c8",
+  "adapter": "a0522197c5f417957a0b59bc580bf53a002fe049",
   "basePath": "/violin-fingering-beta",
-  "builtAt": "2026-12-04T13:07:44.284Z",
-  "model": "rc3-full-e45-q5-typed-v1",
-  "modelSha256": "2053e33ebdeb3babcdd112517b34be1fa898a635662a5b834116144fa4af51fc",
+  "builtAt": "2026-12-31T00:50:42.363Z",
+  "model": "G119-full328-s217-E184",
+  "modelSha256": "4ec4f0da6f71236a0413c1a68a25a070ccf6be6bfc54a330100c67f1c9f08c11",
   "modelCheckpointSha256": [
-    "b377264a0abab4d75733bac912457884432a3c5c680f36f7ab471c3090071faa",
-    "ceeb2277bca5afe8df6c4a477715f24f45b229c9786eb50986683f0ee070213f",
-    "cb0c76e80d47ff6133d0b84887650060c813144be847d5e2905c4dde35339c68",
-    "cce4822f48a9f2c1480105186b2089a403f46d777dfc99c700cf564ea46046eb",
-    "9c0de5fb9d3c4a42058a5f619054afbad77586bc90605c36f544bf30842b39a4"
+    "25cd1b35dbbdd6a82b757dc6582fc9587ca4a43137348673fac1ebae8ad8f82b"
   ]
 }
